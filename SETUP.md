@@ -175,12 +175,54 @@ Moonshot docs:
 - Overview: https://platform.moonshot.ai/docs/overview
 - K2 update: https://platform.moonshot.ai/blog/posts/Kimi_API_Newsletter
 
+### Alternative: DeepSeek
+
+DeepSeek uses its own LangChain provider (`langchain-deepseek`). Install the extra:
+
+```bash
+uv add open-strix[deepseek]
+# or directly:
+uv add langchain-deepseek
+```
+
+```yaml
+# config.yaml
+model: deepseek:deepseek-chat
+model_max_retries: 6
+```
+
+```bash
+# .env
+DEEPSEEK_API_KEY=sk-your-deepseek-key
+# Optional: DEEPSEEK_API_BASE=https://api.deepseek.com  (default)
+```
+
+Available models:
+- `deepseek-chat` — general purpose (128K context)
+- `deepseek-reasoner` — reasoning model (128K context)
+
+DeepSeek docs:
+- API reference: https://api-docs.deepseek.com/
+- Model overview: https://api-docs.deepseek.com/quick_start/pricing
+
+### Alternative: OpenAI
+
+```yaml
+# config.yaml
+model: openai:gpt-4o-mini
+```
+
+```bash
+# .env
+OPENAI_API_KEY=sk-your-openai-key
+```
+
 ### Model config behavior
 
 - If `model` has no `:` (e.g., `MiniMax-M2.5`), open-strix treats it as Anthropic-provider: `anthropic:MiniMax-M2.5`
 - If `model` includes `provider:model` (e.g., `openai:gpt-4o-mini`), it passes through unchanged
 
-Any model with an Anthropic-compatible API works. Just set `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY`.
+Any model provider supported by LangChain's `init_chat_model()` works. The provider prefix determines which `langchain-*` package is used and which env vars are read for credentials.
 
 ## Choosing an interface
 

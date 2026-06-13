@@ -136,10 +136,9 @@ def _build_chat_model(
     max_tokens: int = DEFAULT_MODEL_MAX_OUTPUT_TOKENS,
     request_timeout_seconds: int = DEFAULT_MODEL_REQUEST_TIMEOUT_SECONDS,
 ) -> Any:
-    # langchain-anthropic falls back to 4096 max output tokens for any model
-    # not in its Claude-only profile table. MiniMax-M2.5 triggers that fallback,
-    # which truncates tool_use args (e.g. write_file content) mid-stream. Pass
-    # max_tokens explicitly so large tool calls fit.
+    # Some langchain provider packages (e.g. langchain-anthropic) fall back to
+    # small max output token defaults for models not in their known-profile
+    # tables. Pass max_tokens explicitly so large tool responses fit.
     model_init_params: dict[str, Any] = {
         "max_retries": max(0, int(max_retries)),
         "max_tokens": max(1, int(max_tokens)),
@@ -221,7 +220,9 @@ def _humanize_local_web_error(exc: Exception) -> str:
     if "Could not resolve authentication method" in raw:
         return (
             "I couldn't reach the configured model because no API credentials are set. "
-            "Add `ANTHROPIC_API_KEY` to `.env` and set `ANTHROPIC_BASE_URL` if you're not using the default MiniMax endpoint, then try again."
+            "Check your `.env` file for the appropriate API key for your model provider "
+            "(e.g., `ANTHROPIC_API_KEY` for Anthropic-compatible APIs, `DEEPSEEK_API_KEY` for DeepSeek, "
+            "`OPENAI_API_KEY` for OpenAI). Then try again."
         )
     if _is_transient_provider_error(exc):
         request_id = _exception_request_id(exc)

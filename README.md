@@ -47,7 +47,7 @@ Most agents wait to be triggered — a message arrives, a webhook fires, a user 
 
 ### Cheap enough to actually run
 
-Defaults to MiniMax M2.5 via the Anthropic-compatible API. Pennies per message. This is a personal tool, not an enterprise deployment. Run it on a $5/month VPS and leave it on.
+Defaults to MiniMax M2.5 via the Anthropic-compatible API. Pennies per message. Also supports DeepSeek, Kimi, OpenAI, or any LangChain-compatible provider. This is a personal tool, not an enterprise deployment. Run it on a $5/month VPS and leave it on.
 
 ## How it works
 
@@ -221,7 +221,7 @@ web_ui_host: 127.0.0.1
 web_ui_channel_id: local-web
 ```
 
-Models use the Anthropic-compatible API format. MiniMax M2.5 and Kimi K2.5 both work out of the box. Any model with an Anthropic-compatible endpoint will work — set `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_KEY` in `.env`.
+Models use LangChain's `init_chat_model()` for provider routing. MiniMax M2.5, Kimi K2.5 (Anthropic-compatible), DeepSeek, and OpenAI all work. Use `provider:model` syntax in `config.yaml` (e.g., `deepseek:deepseek-chat`) and set the appropriate env vars. See [SETUP.md](SETUP.md) for details.
 `model_max_retries` controls provider-level retry attempts for transient failures like 5xxs and timeouts. `model_request_timeout_seconds` controls the per-request provider timeout before that retry strategy can make another attempt.
 
 ## Tests

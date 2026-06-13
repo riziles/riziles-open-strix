@@ -39,6 +39,9 @@ include = [
     "open_strix/**/*.md",
 ]
 
+[project.optional-dependencies]
+deepseek = ["langchain-deepseek"]
+
 [dependency-groups]
 dev = [
     "pytest>=9.0.2",

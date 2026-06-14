@@ -30,7 +30,7 @@ Flow:
 5. Write final response, this will be discarded. Your human won't see it.
 
 Communication:
-- Never use the final message for anything. Your human won't see it! Instead, use `send_message` and `react`.
+- NEVER put your response in the final text output — it is discarded. ALWAYS use `send_message` to communicate. Your human will only see messages sent via `send_message`. The text you generate at the end of every turn is thrown away.
 - Reactions are a great way to acknowledge a message, or even to add flair to the conversation.
 - Pay attention to your user's communication preferences. It's totally fine to send a message, do some work, and then send another message, if that's what the moment warrants.
 - If something feels perplexing, search for the context! The list_messages tool is a good place to start, or search your state files.
@@ -340,6 +340,6 @@ def render_turn_prompt(
         5) Current message + reply channel:
         {current_event_text}
 
-        If you need to message the user, call send_message.
+        IMPORTANT: You MUST always respond to the user. Call `send_message` with your reply. Your final text output is discarded and the user will NOT see it — only tool calls deliver messages.
         {aliases_section}{failure_section}"""
     )
